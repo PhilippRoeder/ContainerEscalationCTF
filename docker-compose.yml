@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  challenge_host:
+    # Build the 'host' container from its Dockerfile
+    build: ./challenge-host
+    # This is the *outer* privilege.
+    # This is required to allow the 'challenge_host' container
+    # to run the Docker-in-Docker daemon.
+    privileged: true
+    ports:
+      # Expose the inner container's port to the real world
+      # Maps (Real Machine Port 8080) -> (Outer Container Port 8080)
+      - "8080:8080"
+    container_name: ctf-host-layer
